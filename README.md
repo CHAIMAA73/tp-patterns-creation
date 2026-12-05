@@ -104,7 +104,7 @@ classDiagram
     BankAccount --> AccountType
     BankAccount --> AccountStatus
     BankAccount --> Customer
-    BankAccount +-- AccountBuilder
+    BankAccount *-- AccountBuilder : classe interne
     AccountBuilder ..> BankAccount : construit
     BankDirector ..> AccountBuilder : fournit
     AccountRepository <|.. AccountRepositoryImpl
