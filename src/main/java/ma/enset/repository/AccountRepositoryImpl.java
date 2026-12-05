@@ -73,6 +73,14 @@ public class AccountRepositoryImpl implements AccountRepository {
         bankAccountMap.remove(id);
     }
 
+    public long getAccountsCount() {
+        return accountsCount;
+    }
+
+    public int size() {
+        return bankAccountMap.size();
+    }
+
     public void populateData() {
         for (int i = 0; i < 10; i++) {
             BankAccount bankAccount = BankDirector.accountBuilder()
