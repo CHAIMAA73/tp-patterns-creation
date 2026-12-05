@@ -1,6 +1,6 @@
 package ma.enset.model;
 
-public class Customer {
+public class Customer implements Cloneable {
     private Long id;
     private String name;
 
@@ -23,6 +23,11 @@ public class Customer {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    @Override
+    public Customer clone() throws CloneNotSupportedException {
+        return (Customer) super.clone();
     }
 
     @Override

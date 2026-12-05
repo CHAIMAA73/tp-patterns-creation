@@ -70,7 +70,12 @@ public class BankAccount implements Cloneable {
     // Pattern Prototype : clonage de l'objet au niveau de la mémoire
     @Override
     public BankAccount clone() throws CloneNotSupportedException {
-        return (BankAccount) super.clone();
+        BankAccount bankAccount = (BankAccount) super.clone();
+        // Copie profonde : on clone aussi l'objet composé Customer
+        if (this.customer != null) {
+            bankAccount.setCustomer(this.customer.clone());
+        }
+        return bankAccount;
     }
 
     @Override
