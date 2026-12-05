@@ -13,8 +13,26 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 public class AccountRepositoryImpl implements AccountRepository {
+    // Pattern Singleton : l'instance unique de la classe
+    private static final AccountRepositoryImpl accountRepository;
+
+    // Bloc statique : exécuté une seule fois, au chargement de la classe en mémoire
+    static {
+        System.out.println("Singleton instantiation");
+        accountRepository = new AccountRepositoryImpl();
+    }
+
     private Map<Long, BankAccount> bankAccountMap = new HashMap<>();
     private long accountsCount = 0;
+
+    // Constructeur privé : interdit l'instanciation avec new depuis l'extérieur
+    private AccountRepositoryImpl() {
+    }
+
+    // Méthode statique qui retourne l'instance unique
+    public static AccountRepositoryImpl getInstance() {
+        return accountRepository;
+    }
 
     @Override
     public BankAccount save(BankAccount account) {

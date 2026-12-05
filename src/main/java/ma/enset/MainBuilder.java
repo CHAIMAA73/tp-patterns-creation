@@ -36,7 +36,7 @@ public class MainBuilder {
         System.out.println("Builder      : " + account3);
 
         System.out.println("\n===== populateData() : 10 comptes créés avec le Builder =====");
-        AccountRepositoryImpl accountRepository = new AccountRepositoryImpl();
+        AccountRepositoryImpl accountRepository = AccountRepositoryImpl.getInstance();
         accountRepository.populateData();
         List<BankAccount> bankAccounts = accountRepository.findAll();
         bankAccounts.forEach(System.out::println);
