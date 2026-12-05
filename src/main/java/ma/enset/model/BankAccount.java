@@ -1,11 +1,12 @@
 package ma.enset.model;
 
-public class BankAccount {
+public class BankAccount implements Cloneable {
     private Long accountId;
     private double balance;
     private String currency;
     private AccountType type;
     private AccountStatus status;
+    private Customer customer;
 
     public BankAccount() {
     }
@@ -58,6 +59,20 @@ public class BankAccount {
         this.status = status;
     }
 
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    // Pattern Prototype : clonage de l'objet au niveau de la mémoire
+    @Override
+    public BankAccount clone() throws CloneNotSupportedException {
+        return (BankAccount) super.clone();
+    }
+
     @Override
     public String toString() {
         return "BankAccount{" +
@@ -66,6 +81,7 @@ public class BankAccount {
                 ", currency='" + currency + '\'' +
                 ", type=" + type +
                 ", status=" + status +
+                ", customer=" + customer +
                 '}';
     }
 
