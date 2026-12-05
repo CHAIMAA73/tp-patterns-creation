@@ -36,9 +36,17 @@ public class AccountRepositoryImpl implements AccountRepository {
 
     @Override
     public BankAccount save(BankAccount account) {
-        Long accountId = ++accountsCount;
+        Long accountId;
+        // Zone critique 1 : incrémentation du compteur partagé
+        synchronized (this) {
+            accountId = ++accountsCount;
+        }
+        // Pas besoin de synchroniser : chaque thread modifie son propre objet compte
         account.setAccountId(accountId);
-        bankAccountMap.put(accountId, account);
+        // Zone critique 2 : ajout dans la Map partagée
+        synchronized (this) {
+            bankAccountMap.put(accountId, account);
+        }
         return account;
     }
 
